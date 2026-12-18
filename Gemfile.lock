@@ -27,7 +27,16 @@ GEM
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
     json (3.3.1)
+    libv8-node (24.12.0.1)
+    libv8-node (24.12.0.1-aarch64-linux)
+    libv8-node (24.12.0.1-aarch64-linux-musl)
+    libv8-node (24.12.0.1-arm64-darwin)
+    libv8-node (24.12.0.1-x86_64-darwin)
+    libv8-node (24.12.0.1-x86_64-linux)
+    libv8-node (24.12.0.1-x86_64-linux-musl)
     logger (1.7.0)
+    mini_racer (0.22.2)
+      libv8-node (~> 24.12.0.1)
     minitest (6.1.0)
       drb (~> 2.0)
       prism (>= 1.5, < 3)
@@ -67,6 +76,7 @@ DEPENDENCIES
   bundler
   i18n
   kronic!
+  mini_racer
   timecop
   tzinfo
   tzinfo-data (~> 1.2026)

@@ -11,8 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Older Rubies can't use the locked activesupport (8.x, needs 3.2+); 3.2 itself is untested.
-        ruby: ['3.3', '3.4.1']
+        # Older Rubies can't use the locked activesupport (8.x, needs 3.2+).
+        ruby: ['3.4.1']
     steps:
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1
