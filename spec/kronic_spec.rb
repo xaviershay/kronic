@@ -112,10 +112,11 @@ describe Kronic do
 
   def js
     @js ||= begin
-      js = V8::Context.new
-      js['alert'] = proc {|s| puts s.inspect } # For debugging
+      js = MiniRacer::Context.new
+      js.attach('alert', proc {|s| puts s.inspect }) # For debugging
+      js.attach('rubyToday', proc { date(:today).to_time.to_i * 1000 })
       js.eval(File.open(File.dirname(__FILE__) + "/../lib/js/kronic.js").read)
-      js.eval("Kronic")['today'] = proc { date(:today).to_time }
+      js.eval("Kronic.today = function() { return new Date(rubyToday()); }")
       js
     end
   end
