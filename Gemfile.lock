@@ -72,15 +72,14 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
-  activesupport
-  bundler
-  i18n
+  activesupport (~> 8.1)
+  i18n (~> 1.15)
   kronic!
   mini_racer
-  timecop
-  tzinfo
+  timecop (~> 0.9)
+  tzinfo (~> 2.0)
   tzinfo-data (~> 1.2026)
-  xspec
+  xspec (~> 0.2)
 
 BUNDLED WITH
    2.6.2

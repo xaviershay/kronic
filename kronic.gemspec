@@ -5,26 +5,25 @@ Gem::Specification.new do |s|
   s.platform = Gem::Platform::RUBY
   s.authors  = ["Xavier Shay"]
   s.email    = ["contact@xaviershay.com"]
-  s.homepage = "http://github.com/xaviershay/kronic"
-  s.has_rdoc = false
+  s.homepage = "https://github.com/xaviershay/kronic"
+  s.license  = 'MIT'
+  s.required_ruby_version = '>= 3.3'
 
   s.require_path = 'lib'
-  s.files        = Dir.glob("{spec,lib}/**/*.rb") + 
+  s.files        = Dir.glob("{spec,lib}/**/*.rb") +
                    Dir.glob("{spec,lib}/**/*.js") +
                    %w(
-                     Gemfile 
-                     README.rdoc 
-                     HISTORY 
-                     Rakefile 
-                     .gemtest 
+                     Gemfile
+                     README.rdoc
+                     HISTORY
+                     LICENSE
                      kronic.gemspec
                    )
 
-  s.add_development_dependency 'xspec'
-  s.add_development_dependency 'timecop'
-  s.add_development_dependency 'activesupport'
-  s.add_development_dependency 'i18n'
-  s.add_development_dependency 'tzinfo'
-  s.add_development_dependency 'bundler'
+  s.add_development_dependency 'xspec', '~> 0.2'
+  s.add_development_dependency 'timecop', '~> 0.9'
+  s.add_development_dependency 'activesupport', '~> 8.1'
+  s.add_development_dependency 'i18n', '~> 1.15'
+  s.add_development_dependency 'tzinfo', '~> 2.0'
 end
 
