@@ -1,5 +1,6 @@
 require 'xspec'
 require 'timecop'
+require 'active_support'
 require 'active_support/core_ext/integer/time'
 require 'active_support/core_ext/time/zones'
 require 'active_support/core_ext/time/calculations'
