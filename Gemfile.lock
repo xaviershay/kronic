@@ -45,6 +45,8 @@ GEM
     timecop (0.9.12)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
+    tzinfo-data (1.2026.6)
+      tzinfo (>= 1.0.0)
     uri (1.1.4)
     xspec (0.2.0)
 
@@ -67,6 +69,7 @@ DEPENDENCIES
   kronic!
   timecop
   tzinfo
+  tzinfo-data (~> 1.2026)
   xspec
 
 BUNDLED WITH
