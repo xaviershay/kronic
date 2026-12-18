@@ -1,3 +1,7 @@
+1.2.0 - 18 December 2026
+  * Month names match any prefix of three or more letters ("Sept 12", "4 Septem 2010")
+  * Javascript: no longer leaks monthIndex as a global
+
 1.1.3 - 4 February 2011
   * rubygems-test compat
 
