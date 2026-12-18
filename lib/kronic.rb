@@ -9,7 +9,9 @@ class Kronic
   #
   # string - The String to convert to a Date. #to_s is called on the parameter.
   #          Supported formats are: Today, yesterday, tomorrow, last thursday,
-  #          this thursday, 14 Sep, Sep 14, 14 June 2010. Parsing is
+  #          this thursday, 14 Sep, Sep 14, 14 June 2010.
+  #          Month names may be abbreviated to any prefix of three or more
+  #          letters (e.g. Sept). Parsing is
   #          case-insensitive.
   #
   # Returns the Date, or nil if the input could not be parsed.
@@ -54,6 +56,8 @@ class Kronic
     ISO_8601_DATE       =
       /^([0-9]{4})-?(1[0-2]|0?[1-9])-?(3[0-1]|[1-2][0-9]|0?[1-9])$/
 
+    MIN_MONTH_PREFIX = 3
+
     MONTH_NAMES =
       Date::MONTHNAMES.zip(Date::ABBR_MONTHNAMES).flatten.compact.map {|x|
         x.downcase
@@ -77,9 +81,17 @@ class Kronic
     #
     #   month_from_name("january") # => 1
     #   month_from_name("jan")     # => 1
+    #   month_from_name("sept")    # => 9
     def month_from_name(month)
-      month = MONTH_NAMES.index(month)
-      month ? month / 2 + 1 : nil
+      index = MONTH_NAMES.index(month)
+      return index / 2 + 1 if index
+
+      if month.length >= MIN_MONTH_PREFIX
+        index = Date::MONTHNAMES.compact.index {|x|
+          x.downcase.start_with?(month)
+        }
+        index && index + 1
+      end
     end
 
     # Parse "Today", "Tomorrow" and "Yesterday"
