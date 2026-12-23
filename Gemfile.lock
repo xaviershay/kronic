@@ -82,4 +82,4 @@ DEPENDENCIES
   xspec (~> 0.2)
 
 BUNDLED WITH
-   2.6.2
+  4.0.20
